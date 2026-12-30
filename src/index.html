@@ -30,16 +30,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .title{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.3rem}
 h1{font:400 4.9rem/1.1 Newsreader,Georgia,serif}
 .badges{position:relative;top:-.5rem;display:flex;gap:1.1rem;padding:.8rem 1.8rem;border-radius:99px;background:rgb(255 255 255/.07)}
-.badge{position:relative}
-#views img{display:inline-block;vertical-align:middle}
-#views b{margin-left:.5rem;font:400 max(12px,1.6rem)/1 'DM Sans',system-ui,sans-serif;vertical-align:middle}
+[data-tip]{position:relative}
+#views img,#stars img{display:inline-block;vertical-align:middle}
+#views b,#stars b{margin-left:.5rem;font:400 max(12px,1.6rem)/1 'DM Sans',system-ui,sans-serif;vertical-align:middle}
 .badge img{display:block;width:2.3rem;height:2.3rem;filter:invert(1) drop-shadow(0 0 6px #fffa)}
-.badge::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 1.2rem);left:50%;translate:-50%;padding:5px 12px;border-radius:8px;background:#222;font-size:max(12px,1.4rem);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-.badge:hover::after,.badge:focus::after{opacity:1}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 1.2rem);left:50%;translate:-50%;padding:5px 12px;border-radius:8px;background:#222;color:#f4f4f6;font:400 max(12px,1.4rem)/1.3 'DM Sans',system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+[data-tip]:hover::after,[data-tip]:focus-visible::after,.badge:focus::after,.show::after{opacity:1}
+nav [data-tip]::after{bottom:calc(100% + 2rem)} /* clears the enlarged icon */
 small{display:block;color:var(--mute);overflow-wrap:anywhere}
-.profile>small{padding:.6rem 3rem 0;font:italic max(11px,1.3rem)/1.5 Inter,system-ui,sans-serif}
+.profile>small{width:fit-content;margin:0 auto;padding:.6rem 3rem 0;font:italic max(11px,1.3rem)/1.5 Inter,system-ui,sans-serif}
 .profile>small:empty{display:none}
-.card{display:flex;flex-direction:column;justify-content:center;height:100%;padding:1rem 2rem;border-radius:inherit;font-size:max(16px,2.4rem);line-height:1.2;text-decoration:underline}
+.card{display:flex;flex-direction:column;justify-content:center;height:100%;position:relative;padding:1rem 2rem 1rem 3.2rem;border-radius:inherit;font-size:max(16px,2.4rem);line-height:1.2;text-decoration:underline}
+#stars{position:absolute;right:3rem;top:50%;translate:0 -50%;padding:.8rem 1.8rem;border-radius:99px;background:rgb(255 255 255/.07)}
 .card small{font-size:max(11px,1.6rem)}
 .track::after{content:'';position:absolute;inset:0;border-radius:inherit}
 #play,#seek{position:relative;z-index:1}
@@ -60,8 +62,6 @@ nav img{transform-origin:50% 100%;display:block;width:5.7rem;height:5.7rem;filte
 nav :hover>img,nav :focus-visible>img{scale:1.25;animation:jelly .5s}
 nav :active>img{scale:1.05}
 @keyframes jelly{30%{transform:scale(1.2,.8)}50%{transform:scale(.85,1.15)}70%{transform:scale(1.08,.92)}85%{transform:scale(.97,1.03)}}
-#copy{position:relative}
-#copy::after{content:attr(data-msg);position:absolute;top:100%;left:50%;translate:-50%;font-size:12px;color:var(--mute);white-space:nowrap}
 #gate{position:fixed;inset:0;z-index:1;width:100%;background:#0d0d0dee;font-size:20px;outline-offset:-6px;transition:opacity .5s,visibility .5s}
 #gate.off{opacity:0;visibility:hidden}
 @media (max-aspect-ratio:1/1),(max-width:700px){
@@ -90,11 +90,11 @@ nav :active>img{scale:1.05}
         <span id="views" class="badge" tabindex="0" data-tip="views" hidden><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/eye-fill.svg" alt="views"><b></b></span>
       </div>
     </div>
-    <small lang="ru">👀 · " Подари мне тысячу жизней — ни одну не сплюну. "</small>
+    <small class="badge" tabindex="0" data-tip="from Discord" lang="ru">👀 · " Подари мне тысячу жизней — ни одну не сплюну. "</small>
   </section>
 
   <section class="repo">
-    <a class="card" href="https://github.com/zxqhs/sonamiori-skills">sonamiori-skills<small>github.com/zxqhs/sonamiori-skills</small></a>
+    <a class="card" href="https://github.com/zxqhs/sonamiori-skills">sonamiori-skills<small>github.com/zxqhs/sonamiori-skills</small><span id="stars" class="badge" data-tip="stars" hidden><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/star-fill.svg" alt="stars"><b></b></span></a>
   </section>
 
   <section class="music">
@@ -106,10 +106,10 @@ nav :active>img{scale:1.05}
   </section>
 
   <nav>
-    <a href="https://steamcommunity.com/id/sonamiori/" title="Steam"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/steam.svg" alt="Steam"></a>
-    <a href="https://t.me/sonamiori" title="Telegram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/telegram.svg" alt="Telegram"></a>
-    <a href="https://github.com/zxqhs" title="GitHub"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/github.svg" alt="GitHub"></a>
-    <button id="copy" title="Discord: copy username"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/discord.svg" alt="Copy Discord username"></button>
+    <a href="https://steamcommunity.com/id/sonamiori/" data-tip="Steam"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/steam.svg" alt="Steam"></a>
+    <a href="https://t.me/sonamiori" data-tip="Telegram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/telegram.svg" alt="Telegram"></a>
+    <a href="https://github.com/zxqhs" data-tip="GitHub"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/github.svg" alt="GitHub"></a>
+    <button id="copy" data-tip="Discord: copy username"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/discord.svg" alt="Copy Discord username"></button>
   </nav>
 </main>
 <audio id="audio" src="music.mp3" loop preload="metadata"></audio>
@@ -152,9 +152,10 @@ audio.play().then(enter, () => {}); // blocked autoplay: the gate stays
 $('seek').oninput = e => { fill(); if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
 
 $('copy').onclick = async ({ currentTarget: btn }) => {
-  try { await navigator.clipboard.writeText('sonamiori'); btn.dataset.msg = 'copied'; }
-  catch { btn.dataset.msg = 'copy failed'; }
-  setTimeout(() => delete btn.dataset.msg, 1500);
+  try { await navigator.clipboard.writeText('sonamiori'); btn.dataset.tip = 'copied'; }
+  catch { btn.dataset.tip = 'copy failed'; }
+  btn.classList.add('show');
+  setTimeout(() => { btn.classList.remove('show'); btn.dataset.tip = 'Discord: copy username'; }, 1500);
 };
 
 const tip = text => { $('dot').dataset.tip = $('dot').ariaLabel = text; };
@@ -175,6 +176,13 @@ async function presence() {
 }
 presence();
 setInterval(presence, 30000);
+
+fetch('https://api.github.com/repos/zxqhs/sonamiori-skills')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(({ stargazers_count }) => {
+    $('stars').querySelector('b').textContent = stargazers_count.toLocaleString('ru');
+    $('stars').hidden = false;
+  }).catch(() => {}); // badge stays hidden
 
 (async () => { // Abacus counter; badge stays hidden if it fails
   try {
