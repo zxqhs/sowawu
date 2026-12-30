@@ -31,6 +31,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1{font:400 4.9rem/1.1 Newsreader,Georgia,serif}
 .badges{position:relative;top:-.5rem;display:flex;gap:1.1rem;padding:.8rem 1.8rem;border-radius:99px;background:rgb(255 255 255/.07)}
 .badge{position:relative}
+#views img{display:inline-block;vertical-align:middle}
+#views b{margin-left:.5rem;font:400 max(12px,1.6rem)/1 'DM Sans',system-ui,sans-serif;vertical-align:middle}
 .badge img{display:block;width:2.3rem;height:2.3rem;filter:invert(1) drop-shadow(0 0 6px #fffa)}
 .badge::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 1.2rem);left:50%;translate:-50%;padding:5px 12px;border-radius:8px;background:#222;font-size:max(12px,1.4rem);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .badge:hover::after,.badge:focus::after{opacity:1}
@@ -85,6 +87,7 @@ nav :active>img{scale:1.05}
         <span class="badge" tabindex="0" data-tip="christmas 2026"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/tree-evergreen-fill.svg" alt="christmas 2026"></span>
         <span class="badge" tabindex="0" data-tip="last update: 12.30.2026"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/calendar-check-fill.svg" alt="last update: 12.30.2026"></span>
         <span class="badge" tabindex="0" data-tip="RU / ENG"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/globe-fill.svg" alt="RU / ENG"></span>
+        <span id="views" class="badge" tabindex="0" data-tip="views" hidden><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/eye-fill.svg" alt="views"><b></b></span>
       </div>
     </div>
     <small lang="ru">👀 · " Подари мне тысячу жизней — ни одну не сплюну. "</small>
@@ -172,6 +175,20 @@ async function presence() {
 }
 presence();
 setInterval(presence, 30000);
+
+(async () => { // Abacus counter; badge stays hidden if it fails
+  try {
+    let seen; try { seen = sessionStorage.getItem('seen'); } catch {}
+    const local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+    const action = seen || local ? 'get' : 'hit'; // count once per tab, never local tests
+    const res = await fetch(`https://abacus.jasoncameron.dev/${action}/sonamiori-page/views`);
+    if (!res.ok) return;
+    const { value } = await res.json();
+    $('views').querySelector('b').textContent = value.toLocaleString('ru');
+    $('views').hidden = false;
+    if (action === 'hit') try { sessionStorage.setItem('seen', '1'); } catch {}
+  } catch {}
+})();
 </script>
 </body>
 </html>
