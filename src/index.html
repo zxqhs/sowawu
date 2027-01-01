@@ -4,199 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sonamiori</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;1,400&family=Inter:ital@1&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300&family=Newsreader:opsz,wght@6..72,400&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-/* 1rem = 10px on the 1600x900 mockup, scales with the window */
-html{font-size:clamp(6px,min(.625vw,1.111vh),14px)}
-:root{color-scheme:dark;--mute:#9a9a9f;--squircle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C90 0 100 10 100 50S90 100 50 100 0 90 0 50 10 0 50 0Z'/%3E%3C/svg%3E")}
+:root{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:#070707;color:#f4f4f6;font:max(14px,1.6rem)/1.3 'DM Sans',system-ui,sans-serif}
-body::before{content:'';position:fixed;inset:0;z-index:-1;background:url(background.png) center/cover}
-#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
-body::after{content:'';position:fixed;inset:auto 0 0;height:45%;z-index:-1;background:linear-gradient(transparent,#000)}
-main{display:grid;grid-template-columns:60rem 60rem;grid-template-rows:minmax(30rem,auto) 10rem auto;gap:1rem 20rem;padding-top:12.8rem}
-section,nav{min-width:0;background:linear-gradient(135deg,rgb(255 255 255/.07),transparent 45%),rgb(20 20 20/.4);border-radius:4rem;box-shadow:inset 0 0 0 1px rgb(255 255 255/.07),inset 1px 1px rgb(255 255 255/.14),inset -1px -1px rgb(255 255 255/.1);backdrop-filter:blur(24px) saturate(160%)}
-.profile{grid-area:1/1;text-align:center}
-.repo{grid-area:2/1}
-.music{position:relative;grid-area:1/2/3/3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4rem 5rem 2.9rem}
-nav{grid-area:3/1/4/3;justify-self:center;display:flex;justify-content:center;align-items:center;gap:1.9rem;width:50rem;height:10rem;margin-top:8.5rem}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#dot{position:absolute;right:.4rem;bottom:.4rem;width:4.4rem;height:4.4rem;border:.7rem solid #0e0e0e;border-radius:50%;background:#747f8d}
-.pfp{position:relative;width:25.6rem;height:25.6rem;margin:-12.8rem auto 0}
-#avatar,#play img{display:block;width:100%;height:100%;object-fit:cover;mask:var(--squircle) center/100% 100%}
-#avatar{background:#222}
-.title{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.3rem}
-h1{font:400 4.9rem/1.1 Newsreader,Georgia,serif}
-.badges{position:relative;top:-.5rem;display:flex;gap:1.1rem;padding:.8rem 1.8rem;border-radius:99px;background:rgb(255 255 255/.07)}
+body{min-height:100svh;display:grid;place-items:center;padding:16px 0;color:#f4f4f6;font-family:'Space Mono',ui-monospace,monospace;
+  background:#050505 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none'%3E%3Cpath d='M60 0V120M0 60H120' stroke='%23fff' stroke-opacity='.05'/%3E%3Cpath d='M49 60H71M60 49V71' stroke='%23fff' stroke-opacity='.3' stroke-width='2'/%3E%3C/svg%3E") center/120px}
+#lines{position:fixed;inset:0;z-index:-1;width:100%;height:100%;fill:none;stroke:#fff;stroke-opacity:.2}
+.wrap{width:min(94vw,max(62.5vw,600px),111vh);container-type:inline-size}
+#deck{display:flex;gap:4cqw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;border-radius:6.4cqw}
+#deck:focus-visible{outline-offset:-2px}
+.card{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:flex-start;padding:6cqw 8cqw 5cqw;border-radius:6.4cqw;background:rgb(13 13 13/.82);border:1px solid rgb(255 255 255/.18);backdrop-filter:blur(8px)}
+h1,h2{font:400 6.6cqw/1.1 Newsreader,Georgia,serif}
+h1{display:flex;align-items:baseline;gap:2cqw}
+#avatar{width:4.7cqw;height:4.7cqw;object-fit:cover;background:#222;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C90 0 100 10 100 50S90 100 50 100 0 90 0 50 10 0 50 0Z'/%3E%3C/svg%3E") center/100% 100%}
+.badge{display:flex}
+.badge[hidden]{display:none}
+.badge img{width:4.7cqw;height:4.7cqw;filter:invert(1)}
 [data-tip]{position:relative}
-#views img,#stars img{display:inline-block;vertical-align:middle}
-#views b,#stars b{margin-left:.5rem;font:400 max(12px,1.6rem)/1 'DM Sans',system-ui,sans-serif;vertical-align:middle}
-.badge img{display:block;width:2.3rem;height:2.3rem;filter:invert(1) drop-shadow(0 0 6px #fffa)}
-[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 1.2rem);left:50%;translate:-50%;padding:5px 12px;border-radius:8px;background:#222;color:#f4f4f6;font:400 max(12px,1.4rem)/1.3 'DM Sans',system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-[data-tip]:hover::after,[data-tip]:focus-visible::after,.badge:focus::after,.show::after{opacity:1}
-nav [data-tip]::after{bottom:calc(100% + 2rem)} /* clears the enlarged icon */
-small{display:block;color:var(--mute);overflow-wrap:anywhere}
-.profile>small{width:fit-content;margin:0 auto;padding:.6rem 3rem 0;font:italic max(11px,1.3rem)/1.5 Inter,system-ui,sans-serif}
-.profile>small:empty{display:none}
-.card{display:flex;flex-direction:column;justify-content:center;height:100%;position:relative;padding:1rem 2rem 1rem 3.2rem;border-radius:inherit;font-size:max(16px,2.4rem);line-height:1.2;text-decoration:underline}
-#stars{position:absolute;right:3rem;top:50%;translate:0 -50%;padding:.8rem 1.8rem;border-radius:99px;background:rgb(255 255 255/.07)}
-.card small{font-size:max(11px,1.6rem)}
-.track::after{content:'';position:absolute;inset:0;border-radius:inherit}
-#play,#seek{position:relative;z-index:1}
-#play{width:12.8rem;height:12.8rem;flex:none}
-#play img{transition:filter .15s}
-#play svg{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;fill:#fff;opacity:0;transition:opacity .15s}
-#play:hover img,#play:focus-visible img{filter:brightness(.5)}
-#play:hover svg,#play:focus-visible svg{opacity:1}
-.track{border-radius:4rem;margin-top:1.3rem;font-size:max(20px,4rem);line-height:1.2}
-#artist{font-style:italic;font-size:max(14px,2.4rem)}
-.times{display:flex;justify-content:space-between;width:100%;color:var(--mute);font-size:max(11px,1.4rem);line-height:1.5;font-variant-numeric:tabular-nums}
-#seek{appearance:none;width:100%;height:2rem;margin-top:auto;cursor:pointer;background:linear-gradient(90deg,#fff var(--p,0%),#666 var(--p,0%)) center/100% max(2px,.4rem) no-repeat;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-#seek::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;opacity:0}
-#seek::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#fff;opacity:0}
-#seek:hover::-webkit-slider-thumb,#seek:focus-visible::-webkit-slider-thumb{opacity:1}
-#seek:hover::-moz-range-thumb,#seek:focus-visible::-moz-range-thumb{opacity:1}
-nav img{transform-origin:50% 100%;display:block;width:5.7rem;height:5.7rem;filter:invert(1) drop-shadow(0 0 6px #fff6);transition:scale .2s}
-nav :hover>img,nav :focus-visible>img{scale:1.25;animation:jelly .5s}
-nav :active>img{scale:1.05}
-@keyframes jelly{30%{transform:scale(1.2,.8)}50%{transform:scale(.85,1.15)}70%{transform:scale(1.08,.92)}85%{transform:scale(.97,1.03)}}
-#gate{position:fixed;inset:0;z-index:1;width:100%;background:#0d0d0dee;font-size:20px;outline-offset:-6px;transition:opacity .5s,visibility .5s}
-#gate.off{opacity:0;visibility:hidden}
-@media (max-aspect-ratio:1/1),(max-width:700px){
-  html{font-size:min(1.5vw,10px)}
-  main{grid-template-columns:60rem;grid-template-rows:none;gap:1rem}
-  .profile,.repo,.music,nav{grid-area:auto}
-  .music{min-height:40rem}
-  nav{width:60rem;margin-top:0}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;translate:-50%;padding:3px 10px;border-radius:8px;background:#0d0d0d;border:1px solid rgb(255 255 255/.18);color:#f4f4f6;font:400 13px/1.4 'Space Mono',ui-monospace,monospace;white-space:nowrap;visibility:hidden;opacity:0;pointer-events:none;transition:.08s}
+[data-tip]:hover::after,[data-tip]:focus-visible::after,.badge:focus::after{visibility:visible;opacity:1;transition-delay:0s}
+#copy::after{left:0;translate:0} /* centered would clip at the card edge on phones */
+.chip{display:block;width:14cqw;margin-top:2.4cqw}
+.number{margin-top:.8cqw;font:300 6cqw/1.2 'DM Mono',ui-monospace,monospace;white-space:nowrap;word-spacing:-1cqw}
+time{display:block;margin-top:1cqw;font-size:2.4cqw;min-height:1.5em}
+ul{list-style:none;display:grid;grid-template-columns:37.3cqw 1fr;gap:1.4cqw 0;margin-top:3cqw;font-size:2.4cqw;line-height:1.4}
+small{display:block;color:#8c8c91;font-size:.7em}
+.projects{grid-template-columns:1fr;margin-top:auto;overflow-wrap:anywhere}
+nav{display:flex;justify-content:center;margin-top:12px}
+nav button{padding:8px}
+nav button::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#555}
+nav [aria-current=true]::before{background:#fff}
+a,button{font:inherit;color:inherit;background:none;border:0;text-align:left;text-decoration:none;cursor:pointer;display:inline-block}
+a:hover span,button:hover span{text-decoration:underline}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media (max-width:600px){
+  .card{padding:28px 24px}
+  .projects{margin-top:auto;padding-top:24px}
+  ul{grid-template-columns:1fr;gap:10px;margin-top:24px;font-size:13px}
+  small{font-size:11px}
+  time{font-size:13px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#bg{display:none}}
+@media (prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}[data-tip]::after{transition-property:none}}
 </style>
 </head>
 <body>
-<video id="bg" src="backg.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
-<button id="gate">click to enter</button>
-<main>
-  <section class="profile">
-    <div class="pfp"><img id="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Sonamiori avatar"><span id="dot" class="badge" tabindex="0" data-tip="loading status" aria-label="loading status"></span></div>
-    <div class="title">
-      <h1>Sonamiori</h1>
-      <div class="badges">
-        <span class="badge" tabindex="0" data-tip="bhop lover"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/rabbit-fill.svg" alt="bhop lover"></span>
-        <span class="badge" tabindex="0" data-tip="christmas 2026"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/tree-evergreen-fill.svg" alt="christmas 2026"></span>
-        <span class="badge" tabindex="0" data-tip="last update: 12.30.2026"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/calendar-check-fill.svg" alt="last update: 12.30.2026"></span>
-        <span class="badge" tabindex="0" data-tip="RU / ENG"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/globe-fill.svg" alt="RU / ENG"></span>
-        <span id="views" class="badge" tabindex="0" data-tip="views" hidden><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/eye-fill.svg" alt="views"><b></b></span>
-      </div>
-    </div>
-    <small class="badge" tabindex="0" data-tip="from Discord" lang="ru">👀 · " Подари мне тысячу жизней — ни одну не сплюну. "</small>
-  </section>
-
-  <section class="repo">
-    <a class="card" href="https://github.com/zxqhs/sonamiori-skills">sonamiori-skills<small>github.com/zxqhs/sonamiori-skills</small><span id="stars" class="badge" data-tip="stars" hidden><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/star-fill.svg" alt="stars"><b></b></span></a>
-  </section>
-
-  <section class="music">
-    <button id="play" aria-label="Play"><img src="cover.png" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M8 5v14l11-7z"/></svg></button>
-    <a class="track" href="https://www.youtube.com/watch?v=XgczMOvZjWI" target="_blank" rel="noopener">Kisses (Slowed)</a>
-    <small id="artist">SH3TLVIZ</small>
-    <input id="seek" type="range" value="0" max="100" step="0.1" aria-label="Seek">
-    <div class="times"><span id="time">0:00</span><span id="dur">0:00</span></div>
-  </section>
-
-  <nav>
-    <a href="https://steamcommunity.com/id/sonamiori/" data-tip="Steam"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/steam.svg" alt="Steam"></a>
-    <a href="https://t.me/sonamiori" data-tip="Telegram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/telegram.svg" alt="Telegram"></a>
-    <a href="https://github.com/zxqhs" data-tip="GitHub"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/github.svg" alt="GitHub"></a>
-    <button id="copy" data-tip="Discord: copy username"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/discord.svg" alt="Copy Discord username"></button>
-  </nav>
+<svg id="lines" viewBox="0 0 964 538" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M0 112 180 292M340 452 425 538"/>
+  <path stroke-dasharray="4 5" d="M0 27 180 130M0 262 158 538M200 0 475 90M785 172 964 220"/>
+</svg>
+<main class="wrap">
+<div id="deck" tabindex="0" aria-label="Cards">
+<section class="card" aria-label="Profiles">
+  <h1><img id="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Sonamiori avatar"> Sonamiori <span class="badge" tabindex="0" data-tip="bhop lover"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/rabbit-fill.svg" alt="bhop lover"></span> <span class="badge" tabindex="0" data-tip="christmas 2026-2027"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/tree-evergreen-fill.svg" alt="christmas 2026-2027"></span> <span class="badge" tabindex="0" data-tip="last update: 01.01.2027"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/calendar-check-fill.svg" alt="last update: 01.01.2027"></span> <span class="badge" tabindex="0" data-tip="RU/EN"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/globe-fill.svg" alt="RU/EN"></span> <span id="views" hidden class="badge" tabindex="0" data-tip="views"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/eye-fill.svg" alt="views"></span></h1>
+  <svg class="chip" viewBox="0 0 84 60" aria-hidden="true">
+    <g id="chip"><rect width="84" height="60" rx="13" fill="#c9c9c9"/>
+    <path d="M42 0V16M42 44V60M0 23H19M0 37H19M65 23H84M65 37H84" stroke="#111" stroke-width="2.5"/>
+    <rect x="19" y="16" width="46" height="28" rx="8" fill="none" stroke="#111" stroke-width="2.5"/></g>
+  </svg>
+  <p class="number" aria-hidden="true">8888 8888 8888 8888</p>
+  <time id="date"></time>
+  <ul>
+    <li><small>Telegram</small><a href="https://t.me/sonamiori"><span>t.me/sonamiori</span></a></li>
+    <li><small>GitHub</small><a href="https://github.com/zxqhs"><span>github.com/zxqhs</span></a></li>
+    <li><small>Discord</small><button id="copy" data-tip="Copy username"><span aria-live="polite">sonamiori</span></button></li>
+    <li><small>Steam</small><a href="https://steamcommunity.com/id/sonamiori/"><span>steamcommunity.com/id/sonamiori</span></a></li>
+  </ul>
+</section>
+<section class="card" aria-label="Projects">
+  <h2>Projects</h2>
+  <svg class="chip" viewBox="0 0 84 60" aria-hidden="true"><use href="#chip"/></svg>
+  <ul class="projects">
+    <li><small>sonamiori-skills<b id="stars" data-tip="GitHub stars" tabindex="0" hidden></b></small><a href="https://github.com/zxqhs/sonamiori-skills"><span>github.com/zxqhs/sonamiori-skills</span></a></li>
+    <li><small>wall-of-fame</small><a href="https://wall-of-fame.winblade01.workers.dev/"><span>wall-of-fame.winblade01.workers.dev</span></a></li>
+    <li><small>cursorablure</small><a href="https://cursorablure.onrender.com/"><span>cursorablure.onrender.com</span></a></li>
+  </ul>
+</section>
+</div>
+<nav>
+  <button aria-label="Profiles" aria-current="true"></button>
+  <button aria-label="Projects" aria-current="false"></button>
+</nav>
 </main>
-<audio id="audio" src="music.mp3" loop preload="metadata"></audio>
 <script>
-const ID = '607890163879772161';
 const $ = id => document.getElementById(id);
-const audio = $('audio');
 
-audio.volume = .2; // low on purpose: leaves headroom for the EQ boost
+const now = new Date(); // visitor's own clock
+const month = String(now.getMonth() + 1).padStart(2, '0');
+$('date').textContent = month + '/' + String(now.getFullYear()).slice(-2);
+$('date').dateTime = now.getFullYear() + '-' + month;
 
-let ctx;
-function equalize() { // needs a user gesture, and file:// would be muted by the browser
-  if (location.protocol === 'file:') return;
-  if (!ctx) {
-    ctx = new AudioContext();
-    const bands = [['lowshelf', 60, 10], ['peaking', 150, 8], ['peaking', 2400, 12], ['peaking', 6000, 12], ['highshelf', 12000, -12]];
-    const filters = bands.map(([type, frequency, gain]) => new BiquadFilterNode(ctx, { type, frequency, gain, Q: 1 }));
-    [ctx.createMediaElementSource(audio), ...filters, ctx.destination].reduce((a, b) => (a.connect(b), b));
-  }
-  ctx.resume();
-}
-addEventListener('click', equalize);
-
-const play = () => audio.play().catch(() => $('artist').textContent = 'SH3TLVIZ, track failed to load');
-const enter = () => $('gate').classList.add('off');
-$('gate').onclick = () => { enter(); play(); };
-$('play').onclick = () => audio.paused ? play() : audio.pause();
-const icon = (d, label) => { $('icon').setAttribute('d', d); $('play').ariaLabel = label; };
-audio.onplay = () => icon('M6 5h4v14H6zM14 5h4v14h-4z', 'Pause');
-audio.onpause = () => icon('M8 5v14l11-7z', 'Play');
-const mmss = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-const fill = () => $('seek').style.setProperty('--p', $('seek').value + '%');
-audio.ontimeupdate = audio.ondurationchange = () => {
-  $('seek').value = audio.currentTime / audio.duration * 100 || 0;
-  fill();
-  $('time').textContent = mmss(audio.currentTime);
-  $('dur').textContent = mmss(audio.duration || 0);
-};
-audio.play().then(enter, () => {}); // blocked autoplay: the gate stays
-$('seek').oninput = e => { fill(); if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
-
-$('copy').onclick = async ({ currentTarget: btn }) => {
-  try { await navigator.clipboard.writeText('sonamiori'); btn.dataset.tip = 'copied'; }
-  catch { btn.dataset.tip = 'copy failed'; }
-  btn.classList.add('show');
-  setTimeout(() => { btn.classList.remove('show'); btn.dataset.tip = 'Discord: copy username'; }, 1500);
-};
-
-const tip = text => { $('dot').dataset.tip = $('dot').ariaLabel = text; };
-const colors = { online: '#23a55a', idle: '#f0b232', dnd: '#f23f43', offline: '#747f8d' };
-const names = { online: 'online', idle: 'idle', dnd: 'do not disturb', offline: 'offline' };
-async function presence() {
+const deck = $('deck'), dots = document.querySelectorAll('nav button');
+const end = () => deck.scrollWidth - deck.clientWidth;
+const go = i => deck.scrollTo({ left: i * end() });
+dots.forEach((dot, i) => dot.onclick = () => go(i));
+deck.onscroll = () => dots.forEach((dot, i) => dot.ariaCurrent = i === Math.round(deck.scrollLeft / end()));
+addEventListener('keydown', e => {
+  const i = { ArrowLeft: 0, ArrowRight: 1, 1: 0, 2: 1 }[e.key];
+  if (i !== undefined && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); go(i); }
+});
+addEventListener('wheel', e => {
+  // leave zoom, sideways trackpad swipes and pages taller than the window to the browser
+  if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || document.documentElement.scrollHeight > innerHeight) return;
+  e.preventDefault();
+  go(e.deltaY > 0 ? 1 : 0);
+}, { passive: false });
+(async () => { // Abacus counter: starts at 18, one view per browser; badge stays hidden if it fails
   try {
-    const { success, data } = await (await fetch('https://api.lanyard.rest/v1/users/' + ID)).json();
-    if (!success) throw 0;
-    const { avatar } = data.discord_user;
-    $('avatar').src = avatar
-      ? `https://cdn.discordapp.com/avatars/${ID}/${avatar}.png?size=512`
-      : `https://cdn.discordapp.com/embed/avatars/${(BigInt(ID) >> 22n) % 6n}.png`; // Discord default avatar
-    const game = data.activities.find(a => a.type === 0);
-    $('dot').style.background = colors[data.discord_status];
-    tip(game ? 'playing ' + game.name : names[data.discord_status]);
-  } catch { tip('status unavailable'); }
-}
-presence();
-setInterval(presence, 30000);
+    let seen; try { seen = localStorage.getItem('seen'); } catch {}
+    const local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+    const action = seen || local ? 'get' : 'hit'; // local tests are not counted
+    const res = await fetch(`https://abacus.jasoncameron.dev/${action}/sonamiori-card/views`);
+    if (!res.ok && !(action === 'get' && res.status === 404)) return; // 404: no views yet
+    const value = res.ok ? (await res.json()).value : 0;
+    $('views').dataset.tip = $('views').firstElementChild.alt = 'views ' + (18 + value);
+    $('views').hidden = false;
+    if (action === 'hit') try { localStorage.setItem('seen', '1'); } catch {}
+  } catch {}
+})();
+
+let timer;
+$('copy').onclick = async () => {
+  const label = $('copy').firstElementChild;
+  clearTimeout(timer);
+  try { await navigator.clipboard.writeText('sonamiori'); label.textContent = 'copied'; }
+  catch { label.textContent = 'copy failed: sonamiori'; }
+  timer = setTimeout(() => label.textContent = 'sonamiori', 1500);
+};
+
+const ID = '607890163879772161';
+fetch('https://api.lanyard.rest/v1/users/' + ID)
+  .then(res => res.json())
+  .then(({ success, data }) => {
+    const hash = success && data.discord_user.avatar;
+    if (hash) $('avatar').src = `https://cdn.discordapp.com/avatars/${ID}/${hash}.png?size=256`;
+  }).catch(() => {}); // default Discord avatar stays
 
 fetch('https://api.github.com/repos/zxqhs/sonamiori-skills')
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(({ stargazers_count }) => {
-    $('stars').querySelector('b').textContent = stargazers_count.toLocaleString('ru');
+    $('stars').textContent = ' ★ ' + stargazers_count;
     $('stars').hidden = false;
-  }).catch(() => {}); // badge stays hidden
-
-(async () => { // Abacus counter; badge stays hidden if it fails
-  try {
-    let seen; try { seen = sessionStorage.getItem('seen'); } catch {}
-    const local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
-    const action = seen || local ? 'get' : 'hit'; // count once per tab, never local tests
-    const res = await fetch(`https://abacus.jasoncameron.dev/${action}/sonamiori-page/views`);
-    if (!res.ok) return;
-    const { value } = await res.json();
-    $('views').querySelector('b').textContent = value.toLocaleString('ru');
-    $('views').hidden = false;
-    if (action === 'hit') try { sessionStorage.setItem('seen', '1'); } catch {}
-  } catch {}
-})();
+  }).catch(() => {}); // stars stay hidden
 </script>
 </body>
 </html>
