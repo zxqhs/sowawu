@@ -4,48 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sonamiori</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300&family=Newsreader:opsz,wght@6..72,400&family=Space+Mono&display=swap" rel="stylesheet">
+<meta name="description" content="Sonamiori: profiles and projects">
+<meta property="og:title" content="Sonamiori">
+<meta property="og:description" content="Profiles and projects">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Crect y='12' width='84' height='60' rx='13' fill='%23c9c9c9'/%3E%3Cpath d='M42 12V28M42 56V72M0 35H19M0 49H19M65 35H84M65 49H84M19 28H65V56H19Z' fill='none' stroke='%23111' stroke-width='4'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100svh;display:grid;place-items:center;padding:16px 0;color:#f4f4f6;font-family:'Space Mono',ui-monospace,monospace;
+body{min-height:100svh;display:grid;place-items:center;padding:16px 0;color:#f4f4f6;font-family:'DM Mono',ui-monospace,monospace;
   background:#050505 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none'%3E%3Cpath d='M60 0V120M0 60H120' stroke='%23fff' stroke-opacity='.05'/%3E%3Cpath d='M49 60H71M60 49V71' stroke='%23fff' stroke-opacity='.3' stroke-width='2'/%3E%3C/svg%3E") center/120px}
 #lines{position:fixed;inset:0;z-index:-1;width:100%;height:100%;fill:none;stroke:#fff;stroke-opacity:.2}
 .wrap{width:min(94vw,max(62.5vw,600px),111vh);container-type:inline-size}
-#deck{display:flex;gap:4cqw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;border-radius:6.4cqw}
-#deck:focus-visible{outline-offset:-2px}
-.card{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:flex-start;padding:6cqw 8cqw 5cqw;border-radius:6.4cqw;background:rgb(13 13 13/.82);border:1px solid rgb(255 255 255/.18);backdrop-filter:blur(8px)}
-h1,h2{font:400 6.6cqw/1.1 Newsreader,Georgia,serif}
+#deck{perspective:1600px;touch-action:pan-y pinch-zoom}
+#flip{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+#flip.turned{transform:rotateY(180deg)}
+.card{grid-area:1/1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;aspect-ratio:1.586;padding:6cqw 8cqw 5cqw;border-radius:5cqw;background:#0d0d0d;border:1px solid rgb(255 255 255/.18);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+.stripe{align-self:stretch;height:10cqw;flex:none;margin:0 -8cqw;background:#262626}
+h1{font:400 6.6cqw/1.1 Newsreader,Georgia,serif}
+h2{align-self:stretch;margin-top:3.5cqw;padding:.8cqw 3cqw;border-radius:1cqw;background:#c9c9c9;color:#111;font:italic 400 4.6cqw/1.2 Newsreader,Georgia,serif}
 h1{display:flex;align-items:baseline;gap:2cqw}
 #avatar{width:4.7cqw;height:4.7cqw;object-fit:cover;background:#222;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C90 0 100 10 100 50S90 100 50 100 0 90 0 50 10 0 50 0Z'/%3E%3C/svg%3E") center/100% 100%}
 .badge{display:flex}
 .badge[hidden]{display:none}
 .badge img{width:4.7cqw;height:4.7cqw;filter:invert(1)}
 [data-tip]{position:relative}
-[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;translate:-50%;padding:3px 10px;border-radius:8px;background:#0d0d0d;border:1px solid rgb(255 255 255/.18);color:#f4f4f6;font:400 13px/1.4 'Space Mono',ui-monospace,monospace;white-space:nowrap;visibility:hidden;opacity:0;pointer-events:none;transition:.08s}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;translate:-50%;padding:3px 10px;border-radius:8px;background:#0d0d0d;border:1px solid rgb(255 255 255/.18);color:#f4f4f6;font:400 13px/1.4 'DM Mono',ui-monospace,monospace;white-space:nowrap;visibility:hidden;opacity:0;pointer-events:none;transition:.08s}
 [data-tip]:hover::after,[data-tip]:focus-visible::after,.badge:focus::after{visibility:visible;opacity:1;transition-delay:0s}
 #copy::after{left:0;translate:0} /* centered would clip at the card edge on phones */
-.chip{display:block;width:14cqw;margin-top:2.4cqw}
-.number{margin-top:.8cqw;font:300 6cqw/1.2 'DM Mono',ui-monospace,monospace;white-space:nowrap;word-spacing:-1cqw}
+.chip{display:block;width:12cqw;margin-top:4cqw}
+.number{margin-top:2cqw;font:300 6cqw/1.2 'DM Mono',ui-monospace,monospace;white-space:nowrap;word-spacing:-1cqw}
 time{display:block;margin-top:1cqw;font-size:2.4cqw;min-height:1.5em}
-ul{list-style:none;display:grid;grid-template-columns:37.3cqw 1fr;gap:1.4cqw 0;margin-top:3cqw;font-size:2.4cqw;line-height:1.4}
+ul{list-style:none;display:grid;grid-template-columns:37.3cqw 1fr;gap:1.4cqw 0;margin-top:auto;padding-top:3cqw;font-size:2.4cqw;line-height:1.4}
 small{display:block;color:#8c8c91;font-size:.7em}
-.projects{grid-template-columns:1fr;margin-top:auto;overflow-wrap:anywhere}
-nav{display:flex;justify-content:center;margin-top:12px}
-nav button{padding:8px}
-nav button::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#555}
-nav [aria-current=true]::before{background:#fff}
+.projects{grid-template-columns:1fr;gap:2cqw;overflow-wrap:anywhere}
+.projects a{font-size:3.2cqw}
+.projects b{font-weight:400;color:#8c8c91}
+nav{display:flex;justify-content:center;gap:8px;margin-top:12px}
+nav button{padding:8px 14px;font-size:13px;color:#8c8c91;border-bottom:1px solid transparent}
+nav [aria-current=true]{color:#fff;border-bottom-color:#fff}
 a,button{font:inherit;color:inherit;background:none;border:0;text-align:left;text-decoration:none;cursor:pointer;display:inline-block}
 a:hover span,button:hover span{text-decoration:underline}
 :focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media (max-width:600px){
-  .card{padding:28px 24px}
-  .projects{margin-top:auto;padding-top:24px}
-  ul{grid-template-columns:1fr;gap:10px;margin-top:24px;font-size:13px}
+  .card{aspect-ratio:auto;padding:28px 24px;border-radius:20px}
+  .stripe{height:44px;margin:0 -24px}
+  h2{margin-top:16px;padding:4px 12px;font-size:20px}
+  .chip{margin-top:20px}
+  .number{margin-top:12px}
+  ul{grid-template-columns:1fr;gap:10px;padding-top:24px;font-size:13px}
+  .projects{gap:14px}
+  .projects a{font-size:16px}
   small{font-size:11px}
   time{font-size:13px}
 }
-@media (prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}[data-tip]::after{transition-property:none}}
+@media (prefers-reduced-motion:reduce){#flip{transition:none}[data-tip]::after{transition-property:none}}
 </style>
 </head>
 <body>
@@ -54,7 +68,8 @@ a:hover span,button:hover span{text-decoration:underline}
   <path stroke-dasharray="4 5" d="M0 27 180 130M0 262 158 538M200 0 475 90M785 172 964 220"/>
 </svg>
 <main class="wrap">
-<div id="deck" tabindex="0" aria-label="Cards">
+<div id="deck" tabindex="-1">
+<div id="flip">
 <section class="card" aria-label="Profiles">
   <h1><img id="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Sonamiori avatar"> Sonamiori <span class="badge" tabindex="0" data-tip="bhop lover"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/rabbit-fill.svg" alt="bhop lover"></span> <span class="badge" tabindex="0" data-tip="christmas 2026-2027"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/tree-evergreen-fill.svg" alt="christmas 2026-2027"></span> <span class="badge" tabindex="0" data-tip="last update: 01.01.2027"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/calendar-check-fill.svg" alt="last update: 01.01.2027"></span> <span class="badge" tabindex="0" data-tip="RU/EN"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/globe-fill.svg" alt="RU/EN"></span> <span id="views" hidden class="badge" tabindex="0" data-tip="views"><img src="https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/eye-fill.svg" alt="views"></span></h1>
   <svg class="chip" viewBox="0 0 84 60" aria-hidden="true">
@@ -65,25 +80,26 @@ a:hover span,button:hover span{text-decoration:underline}
   <p class="number" aria-hidden="true">8888 8888 8888 8888</p>
   <time id="date"></time>
   <ul>
-    <li><small>Telegram</small><a href="https://t.me/sonamiori"><span>t.me/sonamiori</span></a></li>
-    <li><small>GitHub</small><a href="https://github.com/zxqhs"><span>github.com/zxqhs</span></a></li>
+    <li><small>Telegram</small><a href="https://t.me/sonamiori"><span>@sonamiori</span></a></li>
+    <li><small>GitHub</small><a href="https://github.com/zxqhs"><span>zxqhs</span></a></li>
     <li><small>Discord</small><button id="copy" data-tip="Copy username"><span aria-live="polite">sonamiori</span></button></li>
-    <li><small>Steam</small><a href="https://steamcommunity.com/id/sonamiori/"><span>steamcommunity.com/id/sonamiori</span></a></li>
+    <li><small>Steam</small><a href="https://steamcommunity.com/id/sonamiori/"><span>sonamiori</span></a></li>
   </ul>
 </section>
-<section class="card" aria-label="Projects">
+<section class="card back" aria-label="Projects" inert>
+  <div class="stripe" aria-hidden="true"></div>
   <h2>Projects</h2>
-  <svg class="chip" viewBox="0 0 84 60" aria-hidden="true"><use href="#chip"/></svg>
   <ul class="projects">
-    <li><small>sonamiori-skills<b id="stars" data-tip="GitHub stars" tabindex="0" hidden></b></small><a href="https://github.com/zxqhs/sonamiori-skills"><span>github.com/zxqhs/sonamiori-skills</span></a></li>
-    <li><small>wall-of-fame</small><a href="https://wall-of-fame.winblade01.workers.dev/"><span>wall-of-fame.winblade01.workers.dev</span></a></li>
-    <li><small>cursorablure</small><a href="https://cursorablure.onrender.com/"><span>cursorablure.onrender.com</span></a></li>
+    <li><a href="https://github.com/zxqhs/sonamiori-skills"><span>sonamiori-skills</span></a> <b id="stars" data-tip="GitHub stars" tabindex="0" hidden></b><small>github.com/zxqhs/sonamiori-skills</small></li>
+    <li><a href="https://wall-of-fame.winblade01.workers.dev/"><span>wall-of-fame</span></a><small>wall-of-fame.winblade01.workers.dev</small></li>
+    <li><a href="https://cursorablure.onrender.com/"><span>cursorablure</span></a><small>cursorablure.onrender.com</small></li>
   </ul>
 </section>
 </div>
+</div>
 <nav>
-  <button aria-label="Profiles" aria-current="true"></button>
-  <button aria-label="Projects" aria-current="false"></button>
+  <button aria-current="true">Profiles</button>
+  <button aria-current="false">Projects</button>
 </nav>
 </main>
 <script>
@@ -94,11 +110,21 @@ const month = String(now.getMonth() + 1).padStart(2, '0');
 $('date').textContent = month + '/' + String(now.getFullYear()).slice(-2);
 $('date').dateTime = now.getFullYear() + '-' + month;
 
-const deck = $('deck'), dots = document.querySelectorAll('nav button');
-const end = () => deck.scrollWidth - deck.clientWidth;
-const go = i => deck.scrollTo({ left: i * end() });
-dots.forEach((dot, i) => dot.onclick = () => go(i));
-deck.onscroll = () => dots.forEach((dot, i) => dot.ariaCurrent = i === Math.round(deck.scrollLeft / end()));
+const deck = $('deck'), tabs = document.querySelectorAll('nav button'), faces = document.querySelectorAll('.card');
+const go = i => {
+  if (faces[1 - i].contains(document.activeElement)) deck.focus({ preventScroll: true });
+  $('flip').classList.toggle('turned', i === 1);
+  faces.forEach((face, n) => face.inert = n !== i); // the hidden side can't be clicked or tabbed to
+  tabs.forEach((tab, n) => tab.ariaCurrent = n === i);
+};
+tabs.forEach((tab, i) => tab.onclick = () => go(i));
+let from;
+deck.addEventListener('touchstart', e => from = e.touches.length === 1 ? e.touches[0] : null, { passive: true });
+deck.addEventListener('touchend', e => {
+  if (!from) return;
+  const dx = e.changedTouches[0].clientX - from.clientX, dy = e.changedTouches[0].clientY - from.clientY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : 0);
+});
 addEventListener('keydown', e => {
   const i = { ArrowLeft: 0, ArrowRight: 1, 1: 0, 2: 1 }[e.key];
   if (i !== undefined && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); go(i); }
